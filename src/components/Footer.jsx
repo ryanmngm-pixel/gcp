@@ -9,7 +9,8 @@ export default function Footer() {
       <div className="premium-container">
         <div className="footer-top">
           <div>
-            <a href="/" className="footer-brand">
+            <a href="/" className="footer-brand" aria-label="Guatemala Children's Project home">
+              <img src="/gcp/logo-badge.png" alt="" width="52" height="52" />
               GCP<span>.</span>
             </a>
             <p>
@@ -45,7 +46,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Guatemala Children's Project.
             All rights reserved.
           </span>
-          <span>Made with purpose.</span>
+          <span>St. George, Utah · Serving rural Guatemala</span>
         </div>
       </div>
     </footer>

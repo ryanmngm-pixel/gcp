@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LoaderCircle,
   LockKeyhole,
+  ClipboardList,
   Mail,
   LogOut,
   Menu,
@@ -23,6 +24,7 @@ import { supabase } from "../supabase";
 import { checkEditorAccess } from "../dev/contentApi";
 import { StudioAccess, StudioPassword } from "../dev/StudioAccess";
 import InquiryInbox from "../dev/InquiryInbox";
+import RegistrationInbox from "../dev/RegistrationInbox";
 import MediaWorkspace from "../dev/MediaWorkspace";
 import VisualEditor from "../dev/VisualEditor";
 import "./Dev.css";
@@ -51,6 +53,11 @@ const navigation = [
   {
     title: "Management",
     items: [
+      {
+        id: "registrations",
+        label: "Registrations",
+        icon: ClipboardList,
+      },
       {
         id: "inquiries",
         label: "Inquiries",
@@ -888,6 +895,8 @@ export default function Dev() {
           {page === "photography" && (
             <MediaWorkspace />
           )}
+
+          {page === "registrations" && <RegistrationInbox />}
 
           {page === "inquiries" && <InquiryInbox />}
 

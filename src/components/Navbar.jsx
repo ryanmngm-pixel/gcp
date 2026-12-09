@@ -46,6 +46,7 @@ export default function Navbar({ path }) {
             onClick={closeMenu}
             aria-label="Guatemala Children's Project home"
           >
+            <img src="/gcp/logo-badge.png" alt="" width="36" height="36" />
             GCP<span>.</span>
           </a>
 

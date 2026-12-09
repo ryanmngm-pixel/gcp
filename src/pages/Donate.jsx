@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import InteriorPage from "../components/InteriorPage";
 import { donationUrl } from "../publicPages";
 
@@ -21,7 +21,7 @@ export default function Donate() {
         <article className="interior-card">
           <h2>Have a question about giving?</h2>
           <p>Reach out to the team for questions about donations or supporting a project.</p>
-          <a className="interior-link" href="/contact">Contact us</a>
+          <a className="interior-link" href="/contact">Contact us <ArrowRight size={17} /></a>
         </article>
       </div>
     </InteriorPage>
