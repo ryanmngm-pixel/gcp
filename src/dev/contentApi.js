@@ -63,3 +63,16 @@ export async function publishContent(key) {
 
   if (error) throw error;
 }
+
+// The whole row for a key, or null if it has never been saved (lets editors tell "empty" from "never set up")
+export async function getContentRow(key) {
+  const { data, error } = await supabase
+    .from("gcp_content")
+    .select("draft, published")
+    .eq("content_key", key)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return data;
+}

@@ -14,7 +14,6 @@ import Volunteer from "./pages/Volunteer";
 import Register from "./pages/Register";
 import Donate from "./pages/Donate";
 import Article from "./pages/Article";
-import { articles, findArticle } from "./news";
 import { publicPages } from "./publicPages";
 import Dev from "./pages/Dev";
 
@@ -45,12 +44,16 @@ const routes = {
   "/contact": () => (
     <PublishedPage pageId="contact" component={Contact} />
   ),
-  // One page per article; photos edited in the Studio for a story card carry over to its page
-  ...Object.fromEntries(articles.map(({ slug }) => [
-    "/news/" + slug,
-    () => <PublishedPage key={slug} pageId={"article_" + slug} contentKey="news_visual" component={Article} />,
-  ])),
 };
+
+// Articles are managed in the Studio, so any /news/<slug> goes to the article page, which shows a 404 for unknown slugs
+function routeFor(path) {
+  if (Object.hasOwn(routes, path)) return routes[path];
+  if (/^\/news\/[a-z0-9-]+$/.test(path)) return renderArticle;
+  return null;
+}
+
+const renderArticle = (path) => <Article key={path} />;
 
 function normalizePath(path) {
   return path.replace(/\/+$/, "") || "/";
@@ -106,7 +109,7 @@ export default function App() {
 
       const url = new URL(anchor.href);
 
-      if (url.origin !== window.location.origin || (!Object.hasOwn(routes, resolvePath(url.pathname)) && url.pathname !== "/dev")) return;
+      if (url.origin !== window.location.origin || (!routeFor(resolvePath(url.pathname)) && url.pathname !== "/dev")) return;
       if (url.pathname === window.location.pathname && url.hash) return;
 
       event.preventDefault();
@@ -138,13 +141,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // Article pages set their own title and description once the article has loaded
+    if (path.startsWith("/news/")) return;
     const page = publicPages.find(({ href }) => href === path);
-    const article = path.startsWith("/news/") && findArticle(path.slice(6));
-    const title = article?.title ?? page?.label ?? { "/dev": "Studio", "/register": "Trip registration" }[path] ?? "Page not found";
-    const description = article?.dek ?? page?.description ?? publicPages[0].description;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-    // Keep the Studio and missing pages out of search results
-    document.querySelector('meta[name="robots"]')?.setAttribute("content", page || article ? "index, follow, max-image-preview:large" : "noindex");
+    const title = page?.label ?? { "/dev": "Studio", "/register": "Trip registration" }[path] ?? "Page not found";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page?.description ?? publicPages[0].description);
+    // Keep the Studio, the registration link and missing pages out of search results
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", page ? "index, follow, max-image-preview:large" : "noindex");
     if (window.location.hash) {
       let section = window.location.hash.slice(1);
       try { section = decodeURIComponent(section); } catch { /* keep the original fragment */ }
@@ -159,16 +162,14 @@ export default function App() {
     return <Dev />;
   }
 
-  const Page = Object.hasOwn(routes, path) ? routes[path] : null;
+  const page = routeFor(path)?.(path);
 
   return (
     <div className="site-shell">
       <Navbar path={path} />
 
       <main id="main-content">
-        {Page ? (
-          <Page />
-        ) : (
+        {page ?? (
           <section className="not-found container">
             <span className="eyebrow">
               404 — PAGE NOT FOUND

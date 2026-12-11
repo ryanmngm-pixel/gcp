@@ -1,22 +1,24 @@
 import { ArrowRight } from "lucide-react";
 import InteriorPage from "../components/InteriorPage";
 import RegistrationForm from "../components/RegistrationForm";
+import TripDates from "../components/TripDates";
+import { usePublishedTrips } from "../siteData";
 import "./Registration.css";
 
 // Not in the menu or the sitemap: the team sends this link to volunteers who have been in touch
 export default function Register() {
+  const trips = usePublishedTrips();
+
   return (
     <InteriorPage
       eyebrow="TRIP REGISTRATION"
       title="Register for a service trip."
-      description="Complete this form to hold your spot on the next Guatemala Children’s Project service trip."
+      description="Complete this form to hold your spot on an upcoming Guatemala Children’s Project service trip."
       photo={{ id: "register_hero", url: "/gcp/volunteer.jpg", alt: "Photograph from a GCP volunteer service trip" }}
     >
       <div className="gr-intro">
         <div className="interior-card gcp-field-note">
-          <span className="eyebrow">NEXT SERVICE TRIP</span>
-          <h2>February 13–22, 2027</h2>
-          <p>$2,000 per volunteer covers meals, lodging, transportation in Guatemala, and project materials. A $500 deposit holds your spot. Another trip is planned for summer 2027, with dates to be announced.</p>
+          <TripDates trips={trips} />
         </div>
         <div className="interior-card">
           <h2>Just have a question?</h2>
@@ -24,7 +26,10 @@ export default function Register() {
           <a className="interior-link" href="/contact">Contact us <ArrowRight size={17} /></a>
         </div>
       </div>
-      <RegistrationForm />
+      {trips?.length > 0 && <RegistrationForm trips={trips} />}
+      {trips?.length === 0 && (
+        <p className="gr-closed">Registration is closed until the next trip is scheduled. <a href="/volunteer">Send us a message</a> and we’ll let you know.</p>
+      )}
     </InteriorPage>
   );
 }

@@ -23,6 +23,7 @@ export default function RegistrationInbox() {
   return (
     <section className="studio-overview gcp-inbox">
       <h1>Trip registrations</h1>
+      <p>Sent from the registration link, newest first. Select a name to see everything they entered.</p>
       {!result && <p>Loading registrations…</p>}
       {result?.error && <p role="alert">{result.error}</p>}
       {result?.rows?.length === 0 && <p>No registrations yet.</p>}

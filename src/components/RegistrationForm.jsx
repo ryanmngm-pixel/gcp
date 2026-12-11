@@ -3,11 +3,12 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Check, HeartPulse, X, IdCard, PenLine, ScrollText, Send, User, Users, Wallet } from "lucide-react";
 import { supabase } from "../supabase";
 import { agreement, privacyPolicy } from "../pages/registrationTexts";
+import { usd } from "../siteData";
 
 // Same questions and show/hide rules as the original form on guatemalachildrensproject.org/volunteer.
 const BUCKET = "gcp-registrations";
-const TRIP = "February 13-22, 2027 ($2000 per volunteer)";
-const FULL_COST = "Trip Cost $2000 each";
+// Trips, prices and deposits come from the Studio's Trips editor
+const tripLabel = (trip) => `${trip.dates} (${usd(trip.price)} per volunteer)`;
 const GROUP_POLICY = "I would like to be included on the GCP group policy";
 const PAY_CARD = "I wish to pay with credit card or bank account";
 const MINOR = "I will be 17 or under at the time of the service trip";
@@ -315,7 +316,7 @@ function KidChain({ index, v }) {
   );
 }
 
-export default function RegistrationForm() {
+export default function RegistrationForm({ trips }) {
   const [v, setV] = useState({});
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState("idle");
@@ -323,7 +324,9 @@ export default function RegistrationForm() {
   const steps = useRef([]);
   const top = useRef(null);
 
-  const full = v.cost === FULL_COST;
+  const trip = trips.find((t) => tripLabel(t) === v.trip) ?? trips[0];
+  const fullCost = `Trip Cost ${usd(trip.price)} each`;
+  const full = v.cost === fullCost;
   // Everyone on this registration, taken from the Family step, so nobody has to count.
   const people = [{ n: 0, name: v.meFirst || "You", kid: false }];
   if (v.family) {
@@ -341,7 +344,7 @@ export default function RegistrationForm() {
     ? BANDS.slice(0, 3).map((band) => [band, people.filter((person) => bandOf(person) === band).length]).filter(([, n]) => n)
     : [];
   const over70 = group && people.some((person) => bandOf(person) === BANDS[3]);
-  const subtotal = (full ? 2000 : 0) * people.length;
+  const subtotal = (full ? Number(trip.price) : 0) * people.length;
   const insurance = insuranceLines.reduce((sum, [band, n]) => sum + n * BAND_PRICE[band], 0);
   const total = Math.max(0, subtotal - (full ? (familyQty + prevQty) * 100 : 0) + insurance);
 
@@ -445,7 +448,7 @@ export default function RegistrationForm() {
       <div className="gr-done" ref={top}>
         <img src="/gcp/logo-badge.png" alt="" width="96" height="96" />
         <h2>You're registered. ¡Gracias!</h2>
-        <p>We received your registration for the {TRIP.replace(" ($2000 per volunteer)", "")} service trip. Your spot is held once your deposit arrives, and the GCP team will email you with next steps.</p>
+        <p>We received your registration for the {trip.dates} service trip. Your spot is held once your deposit arrives, and the GCP team will email you with next steps.</p>
         <a className="button" href="/galleries">See past service trips <ArrowRight size={17} /></a>
       </div>
     );
@@ -481,7 +484,7 @@ export default function RegistrationForm() {
         </Note>
         <Name label="Volunteer Name (Full name as it is or will be on your passport)" required k="me" />
         <Name label="Preferred Name" parts={["First"]} />
-        <Choice label="Service Trip Date Selection" hint="Select the date you are registering for." options={[TRIP]} required />
+        <Choice label="Service Trip Date Selection" hint="Select the date you are registering for." k="trip" options={trips.map(tripLabel)} required />
         <PrivacyNote />
         <Choice label="How did you find out about our volunteer trips?" k="found" required other
           options={["Guatemala Children's Project website", "Facebook", "Instagram", "I have volunteered with GCP before", "I was referred by family or friend"]} />
@@ -573,7 +576,7 @@ export default function RegistrationForm() {
       {/* 6 — Cost & payment */}
       <section className="gr-step" hidden={step !== 5} ref={(el) => (steps.current[5] = el)}>
         <header><span>Step 6 of 7</span><h2>Trip cost & payment</h2></header>
-        <Choice label="Trip Cost Options Based on Qualifications" k="cost" required options={[FULL_COST, "I am a scholarship recipient"]} />
+        <Choice label="Trip Cost Options Based on Qualifications" k="cost" required options={[fullCost, "I am a scholarship recipient"]} />
         {!full && <div className="gr-sum gr-wide"><span>{people.length} volunteer{people.length > 1 ? "s" : ""} on this registration</span><strong>{money(subtotal)}</strong></div>}
         {full && (
           <Reveal>
@@ -617,10 +620,10 @@ export default function RegistrationForm() {
             )}
 
             <Note title="Payment details">
-              To participate in a volunteer trip with Guatemala Children's Project the cost is $2000 per volunteer. This covers all necessary needs while in Guatemala. Airfare and personal items/needs are additional. A minimum $500 deposit is required to secure your spot. The balance of the trip cost will be due 60 days prior to the trip date. If this deadline has already passed the entire trip cost is due with the registration form. Guatemala Children's Project is a non profit 501(c)(3) organization. Your donations can be tax deductible. Please consult a tax professional for details.
+              To participate in a volunteer trip with Guatemala Children's Project the cost is {usd(trip.price)} per volunteer. This covers all necessary needs while in Guatemala. Airfare and personal items/needs are additional. A minimum {usd(trip.deposit)} deposit is required to secure your spot. The balance of the trip cost will be due 60 days prior to the trip date. If this deadline has already passed the entire trip cost is due with the registration form. Guatemala Children's Project is a non profit 501(c)(3) organization. Your donations can be tax deductible. Please consult a tax professional for details.
             </Note>
             <div className="gr-receipt gr-wide" aria-label="Cost breakdown">
-              <div><span>{people.length} volunteer{people.length > 1 ? "s" : ""} × $2,000</span><b>{money(subtotal)}</b></div>
+              <div><span>{people.length} volunteer{people.length > 1 ? "s" : ""} × {usd(trip.price)}</span><b>{money(subtotal)}</b></div>
               {familyQty > 0 && <div><span>Family discount · {familyQty} × $100</span><b>−{money(familyQty * 100)}</b></div>}
               {prevQty > 0 && <div><span>Previous volunteer discount · {prevQty} × $100</span><b>−{money(prevQty * 100)}</b></div>}
               {insuranceLines.map(([band, n]) => (

@@ -1,8 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import InteriorPage from "../components/InteriorPage";
 import InquiryForm from "../components/InquiryForm";
+import TripDates from "../components/TripDates";
+import { usePublishedTrips } from "../siteData";
 
 export default function Volunteer() {
+  const trips = usePublishedTrips();
+
   return (
     <InteriorPage
       eyebrow="VOLUNTEER IN GUATEMALA"
@@ -17,9 +21,7 @@ export default function Volunteer() {
           <InquiryForm kind="volunteer" />
         </article>
         <aside className="interior-card gcp-field-note">
-          <span className="eyebrow">NEXT SERVICE TRIP</span>
-          <h2>February 13–22, 2027</h2>
-          <p>$2,000 per volunteer covers meals, lodging, transportation in Guatemala, and project materials. A $500 deposit holds your spot. Another trip is planned for summer 2027, with dates to be announced.</p>
+          <TripDates trips={trips} />
           <a className="interior-link" href="/news/what-we-tell-you-before-day-one">What to expect before you go <ArrowRight size={17} /></a>
         </aside>
       </div>

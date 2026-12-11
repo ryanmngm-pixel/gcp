@@ -238,3 +238,11 @@
 .gcp-registration dd button { padding: 6px 14px; border: 0; border-radius: 99px; background: var(--gcp-green); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 
 .interior-content .gcp-donate-note { max-width: none; margin: 0 0 24px; padding: 16px 22px; border-radius: 18px; background: #e6f3fa; color: var(--gcp-blue-deep); font-weight: 600; }
+
+/* Trip dates from the Studio's Trips editor */
+.gcp-trip-dates { display: grid; justify-items: start; gap: 16px; }
+.gcp-trip-dates[aria-busy="true"] { min-height: 160px; }
+.gcp-trip { display: grid; gap: 8px; }
+.gcp-trip + .gcp-trip { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.interior-content .gr-closed { max-width: none; margin: 32px 0 0; padding: 22px 26px; border-radius: 20px; background: var(--gcp-cream); color: var(--gcp-ink); font-weight: 600; }
+.gr-closed a { color: var(--gcp-blue-deep); }

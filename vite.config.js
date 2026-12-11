@@ -3,15 +3,14 @@ import { defineConfig } from 'vite'
 
 const origin = 'https://guatemalachildrensproject.org'
 
-// Writes sitemap.xml at build time from the page list and the articles, so new articles are listed automatically
+// Writes sitemap.xml at build time from the page list. Articles are managed in the Studio and found through the links on /news
 function sitemap() {
   return {
     name: 'gcp-sitemap',
     apply: 'build',
     async generateBundle() {
       const { publicPages } = await import('./src/publicPages.js')
-      const { articles } = await import('./src/news.js')
-      const paths = [...publicPages.map((p) => p.href), ...articles.map((a) => '/news/' + a.slug)]
+      const paths = publicPages.map((p) => p.href)
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

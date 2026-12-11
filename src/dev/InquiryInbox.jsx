@@ -16,7 +16,8 @@ export default function InquiryInbox() {
 
   return (
     <section className="studio-overview gcp-inbox">
-      <h1>Inquiries</h1>
+      <h1>Messages</h1>
+      <p>Sent from the Contact and Volunteer pages, newest first. Reply by email or the way each person asked.</p>
       {!result && <p>Loading messages…</p>}
       {result?.error && <p role="alert">{result.error}</p>}
       {result?.messages?.length === 0 && <p>No messages yet.</p>}

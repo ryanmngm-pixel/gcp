@@ -76,10 +76,10 @@ const PAGES = [
   { id: "donate", label: "Donate", component: Donate, contentKey: "donate_visual" },
 ];
 
-function EditorWorkspace({ onExit }) {
+function EditorWorkspace({ onExit, initialPage }) {
   const editor = useVisualEditor();
 
-  const [pageId, setPageId] = useState("home");
+  const [pageId, setPageId] = useState(initialPage);
   const [device, setDevice] = useState("desktop");
 
   const [busy, setBusy] = useState(false);
@@ -549,7 +549,13 @@ function EditorWorkspace({ onExit }) {
             <div
               className={`visual-page-frame ${device}`}
             >
-              <div className="visual-page-content">
+              <div
+                className="visual-page-content"
+                // Links in the preview would leave the Studio and lose unsaved edits
+                onClickCapture={(event) => {
+                  if (event.target.closest("a[href]")) event.preventDefault();
+                }}
+              >
                 <PageTextLayer
                   pageId={pageId}
                 >
@@ -566,11 +572,13 @@ function EditorWorkspace({ onExit }) {
 
 export default function VisualEditor({
   onExit,
+  initialPage = "home",
 }) {
   return (
     <EditorProvider>
       <EditorWorkspace
         onExit={onExit}
+        initialPage={initialPage}
       />
     </EditorProvider>
   );

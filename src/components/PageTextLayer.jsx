@@ -23,6 +23,8 @@ export default function PageTextLayer({
     ).filter(
       (node) =>
         !node.closest(".gcp-gallery") &&
+        !node.closest(".gcp-news-list") &&
+        !node.closest(".gcp-trip-dates") &&
         !node.closest(".visual-editable-text")
     );
 

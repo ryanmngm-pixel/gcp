@@ -8,6 +8,8 @@ import {
   Globe2,
   Image as ImageIcon,
   LayoutDashboard,
+  Newspaper,
+  Plane,
   LoaderCircle,
   LockKeyhole,
   ClipboardList,
@@ -25,51 +27,45 @@ import { checkEditorAccess } from "../dev/contentApi";
 import { StudioAccess, StudioPassword } from "../dev/StudioAccess";
 import InquiryInbox from "../dev/InquiryInbox";
 import RegistrationInbox from "../dev/RegistrationInbox";
-import MediaWorkspace from "../dev/MediaWorkspace";
 import VisualEditor from "../dev/VisualEditor";
+import NewsEditor from "../dev/NewsEditor";
+import TripsEditor from "../dev/TripsEditor";
+import { hasUnsavedChanges } from "../dev/useDraftList";
 import "./Dev.css";
 
 const navigation = [
   {
-    title: "Workspace",
+    title: "Website",
     items: [
-      {
-        id: "overview",
-        label: "Overview",
-        icon: LayoutDashboard,
-      },
-      {
-        id: "visual",
-        label: "Edit Website",
-        icon: Monitor,
-      },
-      {
-        id: "photography",
-        label: "Photography",
-        icon: ImageIcon,
-      },
+      { id: "overview", label: "Overview", icon: LayoutDashboard },
+      { id: "visual", label: "Edit Website", icon: Monitor },
+      { id: "news", label: "News", icon: Newspaper },
+      { id: "trips", label: "Trips", icon: Plane },
+      { id: "galleries", label: "Galleries", icon: ImageIcon },
     ],
   },
   {
-    title: "Management",
+    title: "Form submissions",
     items: [
-      {
-        id: "registrations",
-        label: "Registrations",
-        icon: ClipboardList,
-      },
-      {
-        id: "inquiries",
-        label: "Inquiries",
-        icon: Mail,
-      },
-      {
-        id: "account",
-        label: "Account",
-        icon: ShieldCheck,
-      },
+      { id: "registrations", label: "Registrations", icon: ClipboardList },
+      { id: "inquiries", label: "Messages", icon: Mail },
     ],
   },
+  {
+    title: "Settings",
+    items: [
+      { id: "account", label: "Account", icon: ShieldCheck },
+    ],
+  },
+];
+
+const tools = [
+  { id: "visual", icon: Monitor, title: "Edit Website", text: "Click any headline, paragraph, or photo on a page to change it.", action: "Open the page editor" },
+  { id: "news", icon: Newspaper, title: "News", text: "Write new articles, edit or delete existing ones, and add photos.", action: "Manage articles" },
+  { id: "trips", icon: Plane, title: "Trips", text: "Add or remove service trips. The registration form updates when you publish.", action: "Manage trips" },
+  { id: "galleries", icon: ImageIcon, title: "Galleries", text: "Add a trip’s photo collection or change the photos in one.", action: "Manage galleries" },
+  { id: "registrations", icon: ClipboardList, title: "Registrations", text: "Every trip registration, with passports and signatures.", action: "View registrations" },
+  { id: "inquiries", icon: Mail, title: "Messages", text: "Messages from the Contact and Volunteer pages.", action: "View messages" },
 ];
 
 function LoadingScreen() {
@@ -352,55 +348,19 @@ function Overview({ onNavigate, user }) {
       </div>
 
       <div className="studio-tool-grid">
-        <button
-          type="button"
-          className="studio-tool-card"
-          onClick={() =>
-            onNavigate("visual")
-          }
-        >
-          <div className="studio-tool-icon blue">
-            <Monitor size={23} />
-          </div>
-
-          <h3>Edit Website</h3>
-
-          <p>
-            Click directly on headlines,
-            descriptions, and photographs
-            to update your website.
-          </p>
-
-          <div className="studio-tool-bottom">
-            Open visual editor
-            <ChevronRight size={16} />
-          </div>
-        </button>
-
-        <button
-          type="button"
-          className="studio-tool-card"
-          onClick={() =>
-            onNavigate("photography")
-          }
-        >
-          <div className="studio-tool-icon gray">
-            <ImageIcon size={23} />
-          </div>
-
-          <h3>Photography</h3>
-
-          <p>
-            Organize your photo collections
-            and manage the images shared
-            across the website.
-          </p>
-
-          <div className="studio-tool-bottom">
-            Manage photos
-            <ChevronRight size={16} />
-          </div>
-        </button>
+        {tools.map(({ id, icon: Icon, title, text, action }) => (
+          <button type="button" className="studio-tool-card" key={id} onClick={() => onNavigate(id)}>
+            <div className="studio-tool-icon blue">
+              <Icon size={23} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <div className="studio-tool-bottom">
+              {action}
+              <ChevronRight size={16} />
+            </div>
+          </button>
+        ))}
       </div>
 
       <div className="studio-workflow">
@@ -516,6 +476,7 @@ export default function Dev() {
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState("");
   const [page, setPage] = useState("overview");
+  const [visualPage, setVisualPage] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] =
     useState(false);
@@ -644,7 +605,10 @@ export default function Dev() {
   }
 
   function navigate(id) {
-    setPage(id);
+    if (hasUnsavedChanges() && !window.confirm("You have unsaved changes. Leave without saving them?")) return;
+    // Galleries are edited on the Galleries page in the page editor
+    setVisualPage(id === "galleries" ? "trips" : "home");
+    setPage(id === "galleries" ? "visual" : id);
     setMobileOpen(false);
 
     window.scrollTo({
@@ -682,6 +646,7 @@ export default function Dev() {
   if (page === "visual") {
     return (
       <VisualEditor
+        initialPage={visualPage}
         onExit={() => navigate("overview")}
       />
     );
@@ -878,13 +843,7 @@ export default function Dev() {
           </div>
         </header>
 
-        <div
-          className={`studio-main-content ${
-            page === "photography"
-              ? "studio-media-content"
-              : ""
-          }`}
-        >
+        <div className="studio-main-content">
           {page === "overview" && (
             <Overview
               onNavigate={navigate}
@@ -892,9 +851,9 @@ export default function Dev() {
             />
           )}
 
-          {page === "photography" && (
-            <MediaWorkspace />
-          )}
+          {page === "news" && <NewsEditor />}
+
+          {page === "trips" && <TripsEditor />}
 
           {page === "registrations" && <RegistrationInbox />}
 

@@ -1,7 +1,7 @@
 /*
-  Every article on /news. Each one has its own page at /news/<slug>.
+  The articles the site launched with. The Studio's News editor starts from these;
+  once articles are published from the Studio, the website shows those instead (see siteData.js).
   Body blocks: a string is a paragraph, { h: "…" } is a section heading.
-  Guides are timeless (no date); trip reports and fundraisers keep the date they were first posted.
 */
 
 const tripBackground = "Twice a year, volunteers with the Utah-based Guatemala Children’s Project travel to Guatemala for a week of service. They build bunk beds and playgrounds for children in communities with limited resources.";
@@ -206,14 +206,3 @@ export const reports = [
     ],
   },
 ];
-
-export const articles = [...guides, ...reports];
-
-export const findArticle = (slug) => articles.find((a) => a.slug === slug);
-
-export const formatDate = (iso) =>
-  new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-
-// About 230 words a minute, rounded up
-export const readingMinutes = ({ body }) =>
-  Math.max(1, Math.ceil(body.map((b) => b.h ?? b).join(" ").split(/\s+/).length / 230));
