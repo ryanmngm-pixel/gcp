@@ -44,8 +44,8 @@ export default function Article() {
           {isGuide ? (
             <>
               <h2>Ready to come build with us?</h2>
-              <p>See the next trip dates and what’s included, then save your spot.</p>
-              <a className="button" href="/volunteer">Register for a trip <ArrowRight size={17} aria-hidden="true" /></a>
+              <p>See the next trip dates and send us a message. We’ll get back to you with everything you need to join.</p>
+              <a className="button" href="/volunteer">Ask about a trip <ArrowRight size={17} aria-hidden="true" /></a>
             </>
           ) : (
             <>

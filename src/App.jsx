@@ -11,6 +11,7 @@ import News from "./pages/News";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Volunteer from "./pages/Volunteer";
+import Register from "./pages/Register";
 import Donate from "./pages/Donate";
 import Article from "./pages/Article";
 import { articles, findArticle } from "./news";
@@ -31,6 +32,9 @@ const routes = {
   ),
   "/volunteer": () => (
     <PublishedPage pageId="volunteer" component={Volunteer} />
+  ),
+  "/register": () => (
+    <PublishedPage pageId="register" component={Register} />
   ),
   "/donate": () => (
     <PublishedPage pageId="donate" component={Donate} />
@@ -136,7 +140,7 @@ export default function App() {
   useEffect(() => {
     const page = publicPages.find(({ href }) => href === path);
     const article = path.startsWith("/news/") && findArticle(path.slice(6));
-    const title = article?.title ?? page?.label ?? (path === "/dev" ? "Studio" : "Page not found");
+    const title = article?.title ?? page?.label ?? { "/dev": "Studio", "/register": "Trip registration" }[path] ?? "Page not found";
     const description = article?.dek ?? page?.description ?? publicPages[0].description;
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     // Keep the Studio and missing pages out of search results

@@ -170,3 +170,24 @@ legend.gr-label { padding: 0; margin-bottom: 9px; }
 @media (prefers-reduced-motion: reduce) {
   .gr *, .gr-done img { animation: none !important; transition: none !important; }
 }
+
+.gr-policy-link { padding: 0; border: 0; background: none; color: var(--gcp-blue-deep, #146c9e); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.gr-policy-link:focus-visible { outline: 3px solid #1d8fd0; outline-offset: 3px; border-radius: 4px; }
+
+/* Privacy policy card: about 60% of the screen */
+.gr-policy-dialog {
+  width: 60vw; max-width: 60rem; height: 70vh; max-height: 70dvh;
+  padding: 0; border: 0; border-radius: 28px;
+  overflow: hidden; background: #f4f1ea; color: #1d211e;
+  box-shadow: 0 30px 100px rgba(6, 16, 11, .35);
+}
+.gr-policy-dialog[open] { display: flex; flex-direction: column; }
+.gr-policy-dialog::backdrop { background: rgba(16, 27, 23, .6); }
+.gr-policy-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 14px 28px; }
+.gr-policy-dialog h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.03em; }
+.gr-policy-dialog header button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #e3dfd4; color: inherit; cursor: pointer; }
+.gr-policy-dialog header button:focus-visible { outline: 3px solid #1d8fd0; outline-offset: 2px; }
+.gr-policy-dialog .gr-document { flex: 1; max-height: none; margin: 0 12px 12px; }
+@media (max-width: 760px) {
+  .gr-policy-dialog { width: 94vw; height: 85vh; max-height: 85dvh; border-radius: 20px; }
+}

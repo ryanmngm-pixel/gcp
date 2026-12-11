@@ -246,3 +246,6 @@
   .gh-hero-badge { animation: none; }
   .gh *, .gh *:hover { transition: none !important; }
 }
+
+/* Line 2 of the hero headline in the same typeface as line 1 (the serif italic was replaced at the board's request) */
+.gh-hero h1 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }

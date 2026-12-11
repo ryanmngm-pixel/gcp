@@ -5,7 +5,7 @@ export const publicPages = [
   { label: "Contact", href: "/contact", description: "Questions about service trips, donations, or partnerships? Send Guatemala Children’s Project a message, or find us in St. George, Utah." },
   { label: "News", href: "/news", description: "Know what to expect on a service trip to Guatemala: guides on preparing and packing, plus trip reports and fundraisers from past years." },
   { label: "Galleries", href: "/galleries", description: "Photographs from Guatemala Children’s Project service trips: the homes, bunk beds, and playgrounds volunteers built, and the families they met." },
-  { label: "Volunteer", href: "/volunteer", description: "Join a Guatemala Children’s Project service trip. See the next trip dates and cost, then register to build homes, bunk beds, and playgrounds." },
+  { label: "Volunteer", href: "/volunteer", description: "Join a Guatemala Children’s Project service trip. See the next trip dates and cost, and send us a message to join the team building homes and bunk beds." },
   { label: "Donate", href: "/donate", description: "Give to Guatemala Children’s Project and help provide building materials for homes, bunk beds, and playgrounds in rural Guatemala." },
 ];
 

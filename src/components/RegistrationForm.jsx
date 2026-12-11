@@ -1,5 +1,6 @@
-import { createContext, useContext, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, HeartPulse, IdCard, PenLine, ScrollText, Send, User, Users, Wallet } from "lucide-react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowRight, Check, HeartPulse, X, IdCard, PenLine, ScrollText, Send, User, Users, Wallet } from "lucide-react";
 import { supabase } from "../supabase";
 import { agreement, privacyPolicy } from "../pages/registrationTexts";
 
@@ -167,6 +168,50 @@ function Document({ blocks }) {
         kind === "h" ? <h4 key={index}>{text}</h4> : kind === "li" ? <p key={index} className="gr-li">{text}</p> : <p key={index}>{text}</p>
       )}
     </div>
+  );
+}
+
+// The full policy opens in a card over the form instead of expanding inside it
+function PrivacyNote() {
+  const [open, setOpen] = useState(false);
+  const opener = useRef(null);
+  return (
+    <div className="gr-field gr-wide">
+      <span className="gr-label">Privacy Policy</span>
+      <span className="gr-hint">
+        Information entered on this form will not be used to send unsolicited email, and will not be sold to a 3rd party. Read our{" "}
+        <button type="button" className="gr-policy-link" ref={opener} aria-haspopup="dialog" onClick={() => setOpen(true)}>privacy policy</button>.
+      </span>
+      {open && <PolicyDialog onClose={() => { setOpen(false); requestAnimationFrame(() => opener.current?.focus()); }} />}
+    </div>
+  );
+}
+
+function PolicyDialog({ onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const element = dialog.current;
+    const overflow = document.body.style.overflow;
+    element.showModal();
+    document.body.style.overflow = "hidden";
+    return () => { element.close(); document.body.style.overflow = overflow; };
+  }, []);
+
+  return createPortal(
+    <dialog
+      ref={dialog}
+      className="gr-policy-dialog"
+      aria-labelledby="gr-policy-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <header>
+        <h2 id="gr-policy-title">Privacy Policy</h2>
+        <button type="button" aria-label="Close privacy policy" onClick={onClose} autoFocus><X size={20} aria-hidden="true" /></button>
+      </header>
+      <Document blocks={privacyPolicy.slice(1)} />
+    </dialog>,
+    document.body
   );
 }
 
@@ -437,8 +482,7 @@ export default function RegistrationForm() {
         <Name label="Volunteer Name (Full name as it is or will be on your passport)" required k="me" />
         <Name label="Preferred Name" parts={["First"]} />
         <Choice label="Service Trip Date Selection" hint="Select the date you are registering for." options={[TRIP]} required />
-        <Toggle label="Privacy Policy" k="privacy" hint="Information entered on this form will not be used to send unsolicited email, and will not be sold to a 3rd party." text="If you would like to view our entire privacy policy check this box" />
-        {v.privacy && <Reveal><Document blocks={privacyPolicy} /></Reveal>}
+        <PrivacyNote />
         <Choice label="How did you find out about our volunteer trips?" k="found" required other
           options={["Guatemala Children's Project website", "Facebook", "Instagram", "I have volunteered with GCP before", "I was referred by family or friend"]} />
         {v.found === "Other" && <Reveal><Input label="How did you find out about our volunteer trips? (Other)" required wide /></Reveal>}
