@@ -58,7 +58,7 @@ export default function Navbar({ path }) {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={path === link.href ? "page" : undefined}
+                aria-current={path === link.href || path.startsWith(link.href + "/") ? "page" : undefined}
               >
                 {link.label}
               </a>
@@ -107,7 +107,7 @@ export default function Navbar({ path }) {
             <a
               key={link.href}
               href={link.href}
-                aria-current={path === link.href ? "page" : undefined}
+                aria-current={path === link.href || path.startsWith(link.href + "/") ? "page" : undefined}
               onClick={closeMenu}
               tabIndex={mobileOpen ? 0 : -1}
             >

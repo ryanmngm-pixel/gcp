@@ -12,6 +12,8 @@ import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Volunteer from "./pages/Volunteer";
 import Donate from "./pages/Donate";
+import Article from "./pages/Article";
+import { articles, findArticle } from "./news";
 import { publicPages } from "./publicPages";
 import Dev from "./pages/Dev";
 
@@ -39,6 +41,11 @@ const routes = {
   "/contact": () => (
     <PublishedPage pageId="contact" component={Contact} />
   ),
+  // One page per article; photos edited in the Studio for a story card carry over to its page
+  ...Object.fromEntries(articles.map(({ slug }) => [
+    "/news/" + slug,
+    () => <PublishedPage key={slug} pageId={"article_" + slug} contentKey="news_visual" component={Article} />,
+  ])),
 };
 
 function normalizePath(path) {
@@ -128,7 +135,12 @@ export default function App() {
 
   useEffect(() => {
     const page = publicPages.find(({ href }) => href === path);
-    const title = page?.label ?? (path === "/dev" ? "Studio" : "Page not found");
+    const article = path.startsWith("/news/") && findArticle(path.slice(6));
+    const title = article?.title ?? page?.label ?? (path === "/dev" ? "Studio" : "Page not found");
+    const description = article?.dek ?? page?.description ?? publicPages[0].description;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    // Keep the Studio and missing pages out of search results
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", page || article ? "index, follow, max-image-preview:large" : "noindex");
     if (window.location.hash) {
       let section = window.location.hash.slice(1);
       try { section = decodeURIComponent(section); } catch { /* keep the original fragment */ }

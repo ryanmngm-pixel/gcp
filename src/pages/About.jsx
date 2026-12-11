@@ -27,7 +27,7 @@ export default function About() {
         <article className="interior-card gcp-field-note">
           <h2>A new home for the Sanchez family</h2>
           <p>After an injury left the family’s father unable to work, their home began to deteriorate. Donations from the St. George community and the work of GCP volunteers helped build them a new one.</p>
-          <a className="interior-link" href="/news#sanchez-family-home">Read the project update <ArrowRight size={17} /></a>
+          <a className="interior-link" href="/news/sanchez-family-home">Read the project update <ArrowRight size={17} /></a>
         </article>
       </div>
 
