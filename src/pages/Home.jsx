@@ -1,8 +1,11 @@
+import { useRef } from "react";
 import { ArrowRight, ArrowUpRight, BedDouble, Bus, Quote, Users, UtensilsCrossed } from "lucide-react";
 
 import Reveal from "../components/Reveal";
 import EditableText from "../components/EditableText";
 import EditableImage from "../components/EditableImage";
+import useAutoScroll from "../components/useAutoScroll";
+import { useOptionalVisualEditor } from "../dev/VisualEditorContext";
 import "./Home.css";
 
 // Ids start with "gh_" so older Studio edits of the previous homepage don't override this copy.
@@ -61,6 +64,10 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const strip = useRef(null);
+  const editor = useOptionalVisualEditor();
+  // Still while editing in the Studio, so photos are easy to click
+  useAutoScroll(strip, !(editor && !editor.readOnly));
   return (
     <div className="gh">
       {/* HERO */}
@@ -174,7 +181,7 @@ export default function Home() {
             <a className="gh-link" href="/galleries"><T id="moments_link" label="Experience link">See more moments</T><ArrowRight size={17} /></a>
           </Reveal>
         </div>
-        <div className="gh-moments-strip" tabIndex={0} aria-label="Trip photographs, scroll sideways for more">
+        <div className="gh-moments-strip" ref={strip} tabIndex={0} aria-label="Trip photographs, scroll sideways for more">
           {moments.map(([file, alt], i) => (
             <Photo key={file} id={"moment_" + i} label={"Experience photo " + (i + 1)} file={file} alt={alt} className={i % 3 === 1 ? "gh-moment gh-moment-wide" : "gh-moment"} />
           ))}
