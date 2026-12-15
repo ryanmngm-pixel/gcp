@@ -201,12 +201,18 @@ function TripEditor({ trip, onSave, onClose }) {
 
 function TripViewer({ trip, onClose }) {
   const [photoLimit, setPhotoLimit] = useState(24);
+  const [openPhoto, setOpenPhoto] = useState(null);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     function onKeyDown(event) {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      // Escape closes the enlarged photo first, then the trip
+      setOpenPhoto((photo) => {
+        if (!photo) onClose();
+        return null;
+      });
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -260,12 +266,18 @@ function TripViewer({ trip, onClose }) {
 
           <div className="gcp-trip-all-photos">
             {trip.photos.slice(0, photoLimit).map((photo, index) => (
-              <img
+              <button
+                type="button"
                 key={`${photo.url}-${index}`}
-                src={photo.url}
-                alt={photo.alt || `${trip.title} photo ${index + 1}`}
-                loading="lazy"
-              />
+                onClick={() => setOpenPhoto({ url: photo.url, alt: photo.alt || `${trip.title} photo ${index + 1}` })}
+                aria-label={`View photo ${index + 1} full size`}
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.alt || `${trip.title} photo ${index + 1}`}
+                  loading="lazy"
+                />
+              </button>
             ))}
           </div>
           {photoLimit < trip.photos.length && (
@@ -275,6 +287,24 @@ function TripViewer({ trip, onClose }) {
           )}
         </div>
       </div>
+
+      {openPhoto && (
+        <div
+          className="gcp-photo-full"
+          role="dialog"
+          aria-modal="true"
+          aria-label={openPhoto.alt}
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpenPhoto(null);
+          }}
+        >
+          <img src={openPhoto.url} alt={openPhoto.alt} onClick={(event) => event.stopPropagation()} />
+          <button type="button" aria-label="Close photo" autoFocus onClick={(event) => { event.stopPropagation(); setOpenPhoto(null); }}>
+            <X size={24} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

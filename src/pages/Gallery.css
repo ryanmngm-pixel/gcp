@@ -405,6 +405,50 @@
   border-radius: 10px;
 }
 
+.gcp-trip-all-photos button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.gcp-photo-full {
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #000e;
+  animation: gcp-overlay-in .2s ease both;
+}
+
+.gcp-photo-full img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gcp-photo-full button {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #fff3;
+  cursor: pointer;
+}
+
+.gcp-photo-full button:hover { background: #fff5; }
+
 @keyframes gcp-overlay-in {
   from { opacity: 0; }
   to { opacity: 1; }
