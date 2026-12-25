@@ -6,9 +6,7 @@
     { "source": "/gallery/:path*", "destination": "/galleries", "permanent": true },
     { "source": "/gallery", "destination": "/galleries", "permanent": true },
     { "source": "/dt_gallery_category/:path*", "destination": "/galleries", "permanent": true },
-    { "source": "/scholarship", "destination": "/volunteer", "permanent": true },
-    { "source": "/completed", "destination": "/donate?donation=completed", "permanent": false },
-    { "source": "/cancel", "destination": "/donate?donation=cancelled", "permanent": false }
+    { "source": "/scholarship", "destination": "/volunteer", "permanent": true }
   ],
   "rewrites": [
     {

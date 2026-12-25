@@ -11,4 +11,4 @@ export const publicPages = [
 
 export const officialSite = "https://guatemalachildrensproject.org";
 export const facebook = "https://www.facebook.com/GuatemalaChildrensProject";
-export const donationUrl = "https://www.paypal.com/donate/?hosted_button_id=HLT2S8SQY6Q66";
+export const donationUrl = "https://www.zeffy.com/en-US/donation-form/1062f2db-9862-4849-b9b2-cd5848fa3cd7";
