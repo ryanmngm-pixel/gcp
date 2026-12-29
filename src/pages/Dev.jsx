@@ -196,8 +196,6 @@ function LoginScreen({ onLogin, loading, error }) {
             </button>
           </form>
 
-          <StudioAccess emailLink busy={loading} />
-
           <div className="studio-auth-secure">
             <ShieldCheck size={15} />
             Secure editor access
@@ -384,6 +382,7 @@ function Overview({ onNavigate, user }) {
 
 function AccountPage({
   user,
+  managesAccess,
   onSignOut,
   signingOut,
   error,
@@ -419,6 +418,8 @@ function AccountPage({
           Verified
         </span>
       </div>
+
+      {managesAccess && <StudioAccess />}
 
       <div className="studio-account-section">
         <div>
@@ -474,7 +475,11 @@ export default function Dev() {
   const [authorized, setAuthorized] = useState(false);
   const [initializing, setInitializing] = useState(true);
   const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState("");
+  const [authError, setAuthError] = useState(
+    () => window.location.hash.includes("error_code=")
+      ? "That setup link has expired or was already used. Ask whoever added you to add your email again."
+      : ""
+  );
   const [page, setPage] = useState("overview");
   const [visualPage, setVisualPage] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -859,11 +864,10 @@ export default function Dev() {
 
           {page === "inquiries" && <InquiryInbox />}
 
-          {page === "account" && managesAccess && <StudioAccess />}
-
           {page === "account" && (
             <AccountPage
               user={user}
+              managesAccess={managesAccess}
               onSignOut={handleSignOut}
               signingOut={authBusy}
               error={authError}
