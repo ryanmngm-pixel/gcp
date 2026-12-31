@@ -19,10 +19,10 @@ export default function TripDates({ trips }) {
       <span className="eyebrow">{trips.length > 1 ? "UPCOMING SERVICE TRIPS" : "NEXT SERVICE TRIP"}</span>
       {trips.map((trip) => (
         <div className="gcp-trip" key={trip.id}>
-          <h2>{trip.dates}</h2>
+          <h2>{trip.dates}{trip.full && <> <span className="gcp-trip-full">Full</span></>}</h2>
           <p>
             {usd(trip.price)} per volunteer.{trip.details ? " " + trip.details : ""}
-            {trip.deposit > 0 && ` A ${usd(trip.deposit)} deposit holds your spot.`}
+            {!trip.full && trip.deposit > 0 && ` A ${usd(trip.deposit)} deposit holds your spot.`}
           </p>
         </div>
       ))}

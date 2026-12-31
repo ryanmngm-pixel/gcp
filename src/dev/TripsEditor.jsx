@@ -61,7 +61,7 @@ export default function TripsEditor() {
       <div className="studio-page-heading compact">
         <span className="studio-eyebrow">SERVICE TRIPS</span>
         <h1>Trips.</h1>
-        <p>The trips here are shown on the Volunteer page and are the choices in the registration form. Remove a trip once it’s full or over, then publish.</p>
+        <p>The trips here are shown on the Volunteer page and are the choices in the registration form. Tick “This trip is full” when there are no spots left, and remove a trip once it’s over. Then publish.</p>
       </div>
 
       <div className="studio-editor-link">
@@ -91,6 +91,10 @@ export default function TripsEditor() {
             </div>
             <label>What the cost covers <small>Optional</small>
               <textarea rows={2} value={trip.details ?? ""} onChange={(e) => update(i, "details", e.target.value)} />
+            </label>
+            <label className="studio-trip-full">
+              <input type="checkbox" checked={!!trip.full} onChange={(e) => update(i, "full", e.target.checked)} />
+              This trip is full <small>Shows FULL next to the dates</small>
             </label>
             <div className="studio-editor-tools">
               <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${trip.dates || "trip"} up`}><ArrowUp size={16} /></button>

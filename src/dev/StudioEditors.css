@@ -149,4 +149,6 @@
   .studio-editor-row { grid-template-columns: minmax(0, 1fr); }
   .studio-editor-bar { top: 64px; }
 }
+.studio-editor label.studio-trip-full { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer; }
+.studio-editor .studio-trip-full input { width: 20px; min-height: 0; height: 20px; margin: 0; padding: 0; accent-color: var(--studio-blue, #0071e3); }
 .studio-editor label.studio-editor-upload { display: inline-flex; gap: 8px; }

@@ -249,6 +249,7 @@
 .gcp-trip-dates { display: grid; justify-items: start; gap: 16px; }
 .gcp-trip-dates[aria-busy="true"] { min-height: 160px; }
 .gcp-trip { display: grid; gap: 8px; }
+.gcp-trip-full { display: inline-block; padding: 5px 12px; border-radius: 99px; background: #fff; color: var(--gcp-green); font-size: 14px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; vertical-align: middle; }
 .gcp-trip + .gcp-trip { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); }
 .interior-content .gr-closed { max-width: none; margin: 32px 0 0; padding: 22px 26px; border-radius: 20px; background: var(--gcp-cream); color: var(--gcp-ink); font-weight: 600; }
 .gr-closed a { color: var(--gcp-blue-deep); }
