@@ -47,6 +47,7 @@ export default function Footer() {
             All rights reserved.
           </span>
           <span>St. George, Utah · Serving rural Guatemala</span>
+          <a href="https://www.mngmstudios.com/">Designed by MNGM Studios</a>
         </div>
       </div>
     </footer>

@@ -6,6 +6,7 @@ import EditableText from "../components/EditableText";
 import EditableImage from "../components/EditableImage";
 import useAutoScroll from "../components/useAutoScroll";
 import { useOptionalVisualEditor } from "../dev/VisualEditorContext";
+import { projects } from "../projects";
 import "./Home.css";
 
 // Ids start with "gh_" so older Studio edits of the previous homepage don't override this copy.
@@ -25,13 +26,6 @@ const stats = [
   ["19+", "Years serving"],
   ["1,200+", "Beds built"],
   ["20+", "Homes & playgrounds"],
-];
-
-const projects = [
-  ["playground", "Schoolyard Adventure Sets", "We're bringing joy and adventure to rural Guatemalan schools by building playgrounds with swings, monkey bars, and climbing structures. These play spaces give children a safe place to laugh, explore, build friendships, and create lasting childhood memories.", "Children playing on a playground built by GCP volunteers"],
-  ["house", "Building Homes. Changing Lives. Creating Hope.", "Join Guatemala Children's Project in building more than just a house. We're creating safe, lasting homes for families in need. Working side by side with local families, our volunteers turn hard work into hope, transforming lives and creating memories that last a lifetime.", "Volunteers and a family in front of their new home"],
-  ["bunk", "Building Beds, Creating Dreams", "Every child deserves a safe, comfortable place to sleep and dream. Our volunteers build sturdy, handcrafted bunk beds for children in Guatemala, providing more than just a good night's rest. Each bed brings comfort, dignity, and a little more joy into a child's life.", "Volunteers carrying bunk beds up a hillside"],
-  ["beyond", "Beyond the Projects", "Beyond our service projects, experience the beauty and culture of Guatemala. Explore colorful markets, discover ancient ruins, enjoy breathtaking scenery, and create unforgettable memories and friendships along the way.", "A family overlooking Lake Atitlán"],
 ];
 
 const included = [
@@ -87,7 +81,7 @@ export default function Home() {
           <Reveal delay={150}>
             <div className="gh-actions">
               <a className="gh-button" href="/volunteer"><T id="hero_button" label="Hero button">Join a service trip</T><ArrowUpRight size={17} /></a>
-              <a className="gh-link gh-link-light" href="#who-we-are"><T id="hero_link" label="Hero link">Who we are</T><ArrowRight size={17} /></a>
+              <a className="gh-link gh-link-light" href="/about"><T id="hero_link" label="Hero link">Who we are</T><ArrowRight size={17} /></a>
             </div>
           </Reveal>
           </div>
@@ -132,14 +126,14 @@ export default function Home() {
           </Reveal>
 
           <div className="gh-project-list">
-            {projects.map(([file, title, text, alt], i) => (
-              <Reveal key={file} className="gh-project">
-                <Photo id={"project_photo_" + i} label={title + " photograph"} file={file} alt={alt} />
+            {projects.map(({ slug, photo, title, intro, alt }, i) => (
+              <Reveal key={slug} className="gh-project">
+                <Photo id={"project_photo_" + i} label={title + " photograph"} file={photo} alt={alt} />
                 <div className="gh-project-copy">
                   <span className="gh-number">0{i + 1}</span>
                   <h3><T id={"project_title_" + i} label={"Project " + (i + 1) + " title"}>{title}</T></h3>
-                  <p><T id={"project_text_" + i} label={"Project " + (i + 1) + " description"}>{text}</T></p>
-                  <a className="gh-link" href="/galleries"><T id={"project_link_" + i} label={"Project " + (i + 1) + " link"}>See it in the gallery</T><ArrowRight size={17} /></a>
+                  <p><T id={"project_text_" + i} label={"Project " + (i + 1) + " description"}>{intro}</T></p>
+                  <a className="gh-link" href={"/projects#" + slug}><T id={"project_link_" + i} label={"Project " + (i + 1) + " link"}>Learn more</T><ArrowRight size={17} /></a>
                 </div>
               </Reveal>
             ))}
@@ -199,7 +193,7 @@ export default function Home() {
             <h2><T id="team_title" label="Team headline">Meet the people behind the journey.</T></h2>
             <p className="gh-lead"><T id="team_text_1" label="Team paragraph 1">Behind every Guatemala Children's Project journey is a dedicated team of passionate volunteers and leaders who believe in the power of service, connection, and making a difference. From planning each trip to working alongside local families, our team brings experience, compassion, and a genuine love for the people of Guatemala.</T></p>
             <p><T id="team_text_2" label="Team paragraph 2">We come from different backgrounds, but share a common purpose: to improve lives, build lasting friendships, and create meaningful experiences that go far beyond the projects themselves. Together, we're not just building homes, bunk beds, and playgrounds. We're building relationships, strengthening communities, and creating memories that last a lifetime.</T></p>
-            <a className="gh-link" href="/about"><T id="team_link" label="Team link">Meet the board</T><ArrowRight size={17} /></a>
+            <a className="gh-link" href="/about#board"><T id="team_link" label="Team link">Meet the board</T><ArrowRight size={17} /></a>
           </Reveal>
         </div>
       </section>
@@ -224,7 +218,7 @@ export default function Home() {
             ))}
           </ol>
           <Reveal className="gh-center">
-            <a className="gh-button" href="/volunteer"><T id="steps_button" label="How it works button">Plan your experience</T><ArrowUpRight size={17} /></a>
+            <a className="gh-button" href="/news"><T id="steps_button" label="How it works button">Plan your experience</T><ArrowUpRight size={17} /></a>
           </Reveal>
         </div>
       </section>

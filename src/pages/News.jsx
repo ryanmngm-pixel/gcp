@@ -34,7 +34,7 @@ export default function News() {
 
   return (
     <InteriorPage
-      eyebrow="NEWS"
+      eyebrow="JOURNAL"
       title="Know what to expect."
       description="Guides for your first service trip, plus reports and fundraisers from past years in Guatemala."
       photo={{ id: "news_hero", url: "/gcp/gallery.jpg", alt: "Volunteers building a home on a GCP service trip" }}

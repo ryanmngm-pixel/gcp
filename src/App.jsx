@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -7,6 +7,7 @@ import PublishedHome from "./components/PublishedHome";
 import PublishedPage from "./components/PublishedPage";
 
 import About from "./pages/About";
+import Projects from "./pages/Projects";
 import News from "./pages/News";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
@@ -15,6 +16,7 @@ import Register from "./pages/Register";
 import Donate from "./pages/Donate";
 import Article from "./pages/Article";
 import { publicPages } from "./publicPages";
+import { entryKey, placeScroll, rememberPosition, savedPosition } from "./scroll";
 import Dev from "./pages/Dev";
 
 import "./index.css";
@@ -26,6 +28,7 @@ const routes = {
   "/about": () => (
     <PublishedPage pageId="about" component={About} />
   ),
+  "/projects": () => <Projects />,
   "/galleries": () => (
     <PublishedPage pageId="trips" contentKey="gallery_visual" component={Gallery} />
   ),
@@ -65,24 +68,40 @@ function resolvePath(path) {
 }
 
 export default function App() {
-  const [path, setPath] = useState(() =>
-    resolvePath(window.location.pathname)
-  );
+  const [place, setPlace] = useState(() => ({
+    path: resolvePath(window.location.pathname),
+    saved: savedPosition(entryKey()),
+  }));
+  const { path } = place;
 
   useEffect(() => {
-    function handleLocationChange() {
+    window.history.scrollRestoration = "manual";
+    let entry = entryKey();
+    const remember = () => rememberPosition(entry);
+
+    function showLocation(restore) {
       const nextPath = resolvePath(window.location.pathname);
 
       if (normalizePath(window.location.pathname) !== nextPath) {
         window.history.replaceState(
-          {},
+          window.history.state,
           "",
           nextPath + window.location.search + window.location.hash
         );
       }
 
-      setPath(nextPath);
-      if (!window.location.hash) window.scrollTo(0, 0);
+      entry = entryKey();
+      setPlace({ path: nextPath, saved: restore ? savedPosition(entry) : undefined });
+    }
+
+    function handlePopState() {
+      remember();
+      showLocation(true);
+    }
+
+    // Back from another website: the browser can bring this page back asleep, without its position
+    function handlePageShow(event) {
+      if (event.persisted) showLocation(true);
     }
 
     function handleLinkClick(event) {
@@ -110,35 +129,40 @@ export default function App() {
       const url = new URL(anchor.href);
 
       if (url.origin !== window.location.origin || (!routeFor(resolvePath(url.pathname)) && url.pathname !== "/dev")) return;
-      if (url.pathname === window.location.pathname && url.hash) return;
 
       event.preventDefault();
 
-      const nextPath = resolvePath(url.pathname);
+      const next = resolvePath(url.pathname) + url.search + url.hash;
+      const { pathname, search, hash } = window.location;
 
-      if (
-        nextPath !== resolvePath(window.location.pathname)
-      ) {
-        window.history.pushState(
-          {},
-          "",
-          nextPath + url.search + url.hash
-        );
+      // A link to the page you're already on glides back up
+      if (next === pathname + search + hash && !hash) {
+        window.scrollTo(0, 0);
+        return;
       }
 
-      handleLocationChange();
+      remember();
+      if (next !== pathname + search + hash) window.history.pushState({}, "", next);
+      showLocation(false);
     }
 
-    window.addEventListener("popstate", handleLocationChange);
+    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("pagehide", remember);
+    window.addEventListener("pageshow", handlePageShow);
     document.addEventListener("click", handleLinkClick);
 
-    handleLocationChange();
+    showLocation(true);
 
     return () => {
-      window.removeEventListener("popstate", handleLocationChange);
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("pagehide", remember);
+      window.removeEventListener("pageshow", handlePageShow);
       document.removeEventListener("click", handleLinkClick);
     };
   }, []);
+
+  // Once the new page is on screen. The Studio always opens at the top.
+  useLayoutEffect(() => placeScroll(place.path === "/dev" ? undefined : place.saved), [place]);
 
   useEffect(() => {
     // Article pages set their own title and description once the article has loaded
@@ -148,11 +172,6 @@ export default function App() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", page?.description ?? publicPages[0].description);
     // Keep the Studio, the registration link and missing pages out of search results
     document.querySelector('meta[name="robots"]')?.setAttribute("content", page ? "index, follow, max-image-preview:large" : "noindex");
-    if (window.location.hash) {
-      let section = window.location.hash.slice(1);
-      try { section = decodeURIComponent(section); } catch { /* keep the original fragment */ }
-      document.getElementById(section)?.scrollIntoView();
-    }
     document.title = path === "/"
       ? "Guatemala Children's Project"
       : `${title} | Guatemala Children's Project`;

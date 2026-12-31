@@ -8,6 +8,8 @@ import {
 
 import { publicPages } from "../publicPages";
 
+const menuPages = publicPages.filter(({ menu }) => menu !== false);
+
 export default function Navbar({ path }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +56,7 @@ export default function Navbar({ path }) {
             className="apple-nav-links"
             aria-label="Main navigation"
           >
-            {publicPages.filter(({ href }) => href !== "/donate").map((link) => (
+            {menuPages.filter(({ href }) => href !== "/donate").map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -103,7 +105,7 @@ export default function Navbar({ path }) {
         aria-hidden={!mobileOpen}
       >
         <nav aria-label="Mobile navigation">
-          {publicPages.map((link) => (
+          {menuPages.map((link) => (
             <a
               key={link.href}
               href={link.href}

@@ -653,7 +653,12 @@
 
 @media (max-width: 900px) {
   .apple-nav-links {
-    gap: 17px;
+    gap: 0;
+  }
+
+  .apple-nav-links a {
+    padding-inline: 9px;
+    white-space: nowrap;
   }
 
   .story-grid {

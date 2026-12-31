@@ -29,7 +29,7 @@ export default function Article() {
         <span className="eyebrow">ARTICLE NOT FOUND</span>
         <h1>This article isn’t here anymore.</h1>
         <p>It may have been removed or renamed.</p>
-        <a className="button button-dark" href="/news">See all news</a>
+        <a className="button button-dark" href="/news">Back to the Journal</a>
       </section>
     );
   }
@@ -42,7 +42,7 @@ export default function Article() {
       <article className="gcp-article">
         <header className="gcp-article-head">
           <a className="interior-link gcp-article-back" href="/news">
-            <ArrowLeft size={17} aria-hidden="true" /> All news
+            <ArrowLeft size={17} aria-hidden="true" /> Journal
           </a>
           <p className="gcp-news-meta">
             {article.category && <span>{article.category}</span>}
