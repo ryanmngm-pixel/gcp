@@ -18,6 +18,13 @@ export default function Footer() {
               <br />
               A world of difference.
             </p>
+            <address>
+              170 N 400 E, Suite H
+              <br />
+              St. George, UT 84770
+              <a href="tel:+14354149525">435.414.9525</a>
+              <a href="mailto:supportgcp@guatemalachildrensproject.org">supportgcp@guatemalachildrensproject.org</a>
+            </address>
           </div>
 
           <div className="footer-navigation">

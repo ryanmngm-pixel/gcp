@@ -208,6 +208,9 @@
   font-family: "Fraunces", Georgia, serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25;
   color: rgba(255,255,255,.88); letter-spacing: -.01em;
 }
+.premium-footer address { margin-top: 28px; color: rgba(255,255,255,.82); font-size: 15px; font-style: normal; line-height: 1.6; overflow-wrap: anywhere; }
+.premium-footer address a { display: block; width: fit-content; margin-top: 10px; transition: color .2s; }
+.premium-footer address a:hover { color: #fff; }
 .premium-footer .footer-navigation > span { color: #6cc3f0; }
 .premium-footer .footer-navigation a { color: rgba(255,255,255,.82); font-size: 15px; transition: color .2s, transform .3s var(--gcp-spring); }
 .premium-footer .footer-navigation a:hover { color: #fff; transform: translateX(4px); }
